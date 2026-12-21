@@ -25,14 +25,12 @@ func (l *Lrdcp) Load(set *meta.Set) error {
 		for _, s := range set.InstalledSensors() {
 			if s.Station == f.Station && s.Location == f.Location {
 				l.Sensors = append(l.Sensors, s)
-				break
 			}
 		}
 		// check gains
 		for _, g := range set.Gains() {
 			if g.Station == f.Station && g.Location == f.Location && g.Sublocation == f.Sublocation {
 				l.Gains = append(l.Gains, g)
-				break
 			}
 		}
 	}
