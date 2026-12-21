@@ -1,6 +1,8 @@
 package main
 
 import (
+	"log"
+
 	"regexp"
 	"sort"
 	"strings"
@@ -44,31 +46,43 @@ func (s Settings) InstalledSensors(set *meta.Set, name string, match *regexp.Reg
 
 			sensors := make(map[Sensor][]string)
 
-			for _, c := range set.Collections(site) {
+			for _, collection := range set.Collections(site) {
 
-				if _, ok := types[c.Component.Type]; !ok && len(types) > 0 {
+				if _, ok := types[collection.Component.Type]; !ok && len(types) > 0 {
 					continue
 				}
 
+				info, err := Response(s.resp, collection)
+				if err != nil {
+					continue
+				}
+				log.Println(info)
+
 				sensor := Sensor{
-					Make:   c.InstalledSensor.Make,
-					Model:  c.InstalledSensor.Model,
-					Serial: c.InstalledSensor.Serial,
-					Type:   c.Component.Type,
+					Make:   collection.InstalledSensor.Make,
+					Model:  collection.InstalledSensor.Model,
+					Serial: collection.InstalledSensor.Serial,
+					Type:   collection.Component.Type,
 
-					Azimuth: c.InstalledSensor.Azimuth,
-					Method:  c.Method,
-					Dip:     c.InstalledSensor.Dip,
+					Azimuth: collection.InstalledSensor.Azimuth,
+					Method:  collection.Method,
+					Dip:     collection.InstalledSensor.Dip,
 
-					Vertical: c.Vertical,
-					North:    c.North,
-					East:     c.East,
+					Vertical: collection.Vertical,
+					North:    collection.North,
+					East:     collection.East,
 
-					StartDate: c.Start,
-					EndDate:   c.End,
+					Sensitivity: info.Sensitivity,
+					Gain:        info.Gain,
+					Bias:        info.Bias,
+					Input:       info.Input,
+					Output:      info.Output,
+
+					StartDate: collection.Start,
+					EndDate:   collection.End,
 				}
 
-				sensors[sensor] = append(sensors[sensor], c.Code())
+				sensors[sensor] = append(sensors[sensor], collection.Code())
 			}
 
 			var list []Sensor

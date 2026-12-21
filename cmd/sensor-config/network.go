@@ -27,6 +27,12 @@ type Sensor struct {
 	North    float64 `xml:"north,attr,omitempty" json:"north,omitempty"`
 	East     float64 `xml:"east,attr,omitempty" json:"east,omitempty"`
 
+	Sensitivity float64 `xml:"sensitivity,attr,omitzero" json:"sensitivity,omitzero"`
+	Gain        float64 `xml:"gain,attr,omitzero" json:"gain,omitzero"`
+	Bias        float64 `xml:"bias,attr,omitzero" json:"bias,omitzero"`
+	Input       string  `xml:"input,attr,omitempty" json:"input,omitempty"`
+	Output      string  `xml:"output,attr,omitempty" json:"output,omitempty"`
+
 	StartDate time.Time `xml:"startDate,attr,omitempty" json:"start-date,omitempty"`
 	EndDate   time.Time `xml:"endDate,attr,omitempty" json:"end-date,omitempty"`
 }
