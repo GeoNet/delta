@@ -125,7 +125,7 @@ func (mg Multigas) Compare(multigas Multigas) int {
 	if mg.Concentration > multigas.Concentration {
 		return 1
 	}
-	if cmp := mg.Start.Compare(mg.End); cmp != 0 {
+	if cmp := mg.Start.Compare(multigas.Start); cmp != 0 {
 		return cmp
 	}
 	return 0
